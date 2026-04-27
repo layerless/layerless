@@ -1,0 +1,63 @@
+{
+  "name": "@layerless/core",
+  "version": "1.3.1",
+  "description": "The serverless-native agent framework. Zero schema migration. Runtime contracts. Built-in analytics. RAG support.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --max-old-space-size=4096 node_modules/.bin/jest --config jest.config.cjs --maxWorkers=2 --no-coverage"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "llm",
+    "serverless",
+    "vercel",
+    "nextjs",
+    "langchain",
+    "langgraph",
+    "multi-agent",
+    "typescript",
+    "anthropic",
+    "openai",
+    "gemini",
+    "state-machine"
+  ],
+  "author": "Layerless",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/layerless/layerless"
+  },
+  "homepage": "https://layerless.dev",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.0.0",
+    "jest": "^30.3.0",
+    "ts-jest": "^29.4.9",
+    "tsup": "^8.5.1",
+    "typescript": "^5.4.0"
+  },
+  "peerDependencies": {
+    "zod": "^3.22.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

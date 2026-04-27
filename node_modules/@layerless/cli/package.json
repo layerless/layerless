@@ -1,0 +1,28 @@
+{
+  "name": "@layerless/cli",
+  "version": "1.2.1",
+  "description": "Layerless CLI — init, dev, replay. Auto-generate store adapters from your existing database.",
+  "bin": { "layerless": "./dist/index.js" },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs --no-dts --banner.js '#!/usr/bin/env node'"
+  },
+  "keywords": ["ai", "agent", "layerless", "cli", "serverless", "nextjs"],
+  "author": "Layerless",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/layerless/layerless" },
+  "dependencies": {
+    "kleur": "^4.1.5",
+    "pg":    "^8.11.0"
+  },
+  "devDependencies": {
+    "@types/pg":   "^8.10.0",
+    "@types/node": "^20.0.0",
+    "tsup":        "^8.0.0",
+    "typescript":  "^5.4.0"
+  },
+  "peerDependencies": {
+    "@layerless/core": "*"
+  },
+  "files": ["dist", "README.md"]
+}

@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Test (@layerless/core)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+        working-directory: packages/core
+
+      - name: Run tests
+        run: npx jest --config jest.config.cjs --no-coverage --maxWorkers=2
+        working-directory: packages/core
+
+      - name: Build
+        run: |
+          npx tsup src/index.ts --format esm --dts
+          npx tsup src/index.ts --format cjs
+        working-directory: packages/core
