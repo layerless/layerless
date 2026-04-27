@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+.npmrc
+packages/**/.npmrc
+*.tgz
+.next/
